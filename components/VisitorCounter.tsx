@@ -6,7 +6,7 @@ const VisitorCounter: React.FC = () => {
 
   useEffect(() => {
     // Calling your backend on port 5000
-    fetch('http://localhost:5000/api/analytics/total-visitors')
+    fetch('https://portfolio-backend-xb6s.onrender.com/api/analytics/total-visitors')
       .then(res => res.json())
       .then(data => setCount(data.totalVisitors.toLocaleString()))
       .catch(() => setCount("0"));

@@ -2,7 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { Youtube, Video, Users, ExternalLink } from 'lucide-react';
 
 const YouTubeStrip: React.FC = () => {
-  const [subs, setSubs] = useState<string>("269"); //
+  const [subs, setSubs] = useState<string>("..."); //
+
+  useEffect(() => {
+    fetch('https://portfolio-backend-xb6s.onrender.com/api/analytics/youtube-stats')
+      .then(res => res.json())
+      .then(data => {
+        const count = parseInt(data.subscribers);
+        // Format to 1.2K style if over 1000
+        setSubs(count >= 1000 ? (count / 1000).toFixed(1) + 'K' : count.toString());
+      })
+      .catch(() => setSubs("Live")); // Fallback if API fails
+  }, []);
 
   return (
     <a 

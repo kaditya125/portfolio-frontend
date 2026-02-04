@@ -7,7 +7,7 @@ const YouTubeCTA: React.FC = () => {
 
   // 2. Fetch data from your backend service
   useEffect(() => {
-    fetch('http://localhost:5000/api/analytics/youtube-stats')
+    fetch('https://portfolio-backend-xb6s.onrender.com/api/analytics/youtube-stats')
       .then(res => res.json())
       .then(data => {
         const count = parseInt(data.subscribers);
