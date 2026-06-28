@@ -53,7 +53,7 @@ const Skills: React.FC = () => {
         <div className={`grid ${isCompact ? 'grid-cols-2 md:grid-cols-4' : 'md:grid-cols-2'} gap-6 mb-6 transition-all duration-500`}>
           
           {/* Programming Languages */}
-          <div className={`border border-black dark:border-gray-600 rounded-lg ${isCompact ? 'p-4 flex flex-col items-center text-center justify-center' : 'p-6'} bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900 transform hover:-translate-y-2 hover:shadow-2xl dark:hover:shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:border-black dark:hover:border-white transition-all duration-300 ease-in-out cursor-default`}>
+          <div className={`border border-black dark:border-gray-600 rounded-lg ${isCompact ? 'p-4 flex flex-col items-center text-center justify-center' : 'p-6'} bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-accentPrimary/20 dark:hover:shadow-[0_0_25px_rgba(79,70,229,0.3)] hover:border-accentPrimary dark:hover:border-accentPrimary transition-all duration-300 ease-in-out cursor-default`}>
             <div className={`flex items-center gap-3 ${isCompact ? 'mb-1' : 'mb-3'}`}>
               <Code className={`${isCompact ? 'w-5 h-5' : 'w-6 h-6'} text-black dark:text-white`} />
               <h3 className={`${isCompact ? 'text-sm' : 'text-xl'} font-bold text-black dark:text-white`}>Programming Languages</h3>
@@ -66,7 +66,7 @@ const Skills: React.FC = () => {
           </div>
 
           {/* Developer Tools */}
-          <div className={`border border-black dark:border-gray-600 rounded-lg ${isCompact ? 'p-4 flex flex-col items-center text-center justify-center' : 'p-6'} bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900 transform hover:-translate-y-2 hover:shadow-2xl dark:hover:shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:border-black dark:hover:border-white transition-all duration-300 ease-in-out cursor-default`}>
+          <div className={`border border-black dark:border-gray-600 rounded-lg ${isCompact ? 'p-4 flex flex-col items-center text-center justify-center' : 'p-6'} bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-accentPrimary/20 dark:hover:shadow-[0_0_25px_rgba(79,70,229,0.3)] hover:border-accentPrimary dark:hover:border-accentPrimary transition-all duration-300 ease-in-out cursor-default`}>
             <div className={`flex items-center gap-3 ${isCompact ? 'mb-1' : 'mb-3'}`}>
               <Terminal className={`${isCompact ? 'w-5 h-5' : 'w-6 h-6'} text-black dark:text-white`} />
               <h3 className={`${isCompact ? 'text-sm' : 'text-xl'} font-bold text-black dark:text-white`}>Developer Tools</h3>
@@ -79,7 +79,7 @@ const Skills: React.FC = () => {
           </div>
 
           {/* Courses */}
-          <div className={`border border-black dark:border-gray-600 rounded-lg ${isCompact ? 'p-4 flex flex-col items-center text-center justify-center' : 'p-6'} bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900 transform hover:-translate-y-2 hover:shadow-2xl dark:hover:shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:border-black dark:hover:border-white transition-all duration-300 ease-in-out cursor-default`}>
+          <div className={`border border-black dark:border-gray-600 rounded-lg ${isCompact ? 'p-4 flex flex-col items-center text-center justify-center' : 'p-6'} bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-accentPrimary/20 dark:hover:shadow-[0_0_25px_rgba(79,70,229,0.3)] hover:border-accentPrimary dark:hover:border-accentPrimary transition-all duration-300 ease-in-out cursor-default`}>
             <div className={`flex items-center gap-3 ${isCompact ? 'mb-1' : 'mb-3'}`}>
               <BookOpen className={`${isCompact ? 'w-5 h-5' : 'w-6 h-6'} text-black dark:text-white`} />
               <h3 className={`${isCompact ? 'text-sm' : 'text-xl'} font-bold text-black dark:text-white`}>Courses</h3>
@@ -92,7 +92,7 @@ const Skills: React.FC = () => {
           </div>
 
           {/* Soft skills */}
-          <div className={`border border-black dark:border-gray-600 rounded-lg ${isCompact ? 'p-4 flex flex-col items-center text-center justify-center' : 'p-6'} bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900 transform hover:-translate-y-2 hover:shadow-2xl dark:hover:shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:border-black dark:hover:border-white transition-all duration-300 ease-in-out cursor-default`}>
+          <div className={`border border-black dark:border-gray-600 rounded-lg ${isCompact ? 'p-4 flex flex-col items-center text-center justify-center' : 'p-6'} bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-accentPrimary/20 dark:hover:shadow-[0_0_25px_rgba(79,70,229,0.3)] hover:border-accentPrimary dark:hover:border-accentPrimary transition-all duration-300 ease-in-out cursor-default`}>
              <div className={`flex items-center gap-3 ${isCompact ? 'mb-1' : 'mb-3'}`}>
               <Lightbulb className={`${isCompact ? 'w-5 h-5' : 'w-6 h-6'} text-black dark:text-white`} />
               <h3 className={`${isCompact ? 'text-sm' : 'text-xl'} font-bold text-black dark:text-white`}>Soft skills</h3>
@@ -105,7 +105,7 @@ const Skills: React.FC = () => {
           </div>
 
           {/* Language (integrated into grid if compact, or separate) */}
-           <div className={`border border-black dark:border-gray-600 rounded-lg ${isCompact ? 'p-4 flex flex-col items-center text-center justify-center col-span-2 md:col-span-4' : 'hidden'} bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900 transform hover:-translate-y-2 hover:shadow-2xl dark:hover:shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:border-black dark:hover:border-white transition-all duration-300 ease-in-out cursor-default`}>
+           <div className={`border border-black dark:border-gray-600 rounded-lg ${isCompact ? 'p-4 flex flex-col items-center text-center justify-center col-span-2 md:col-span-4' : 'hidden'} bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-accentPrimary/20 dark:hover:shadow-[0_0_25px_rgba(79,70,229,0.3)] hover:border-accentPrimary dark:hover:border-accentPrimary transition-all duration-300 ease-in-out cursor-default`}>
              <div className="flex items-center gap-2">
               <Languages className="w-5 h-5 text-black dark:text-white" />
               <h3 className="text-sm font-bold text-black dark:text-white">Languages: Hindi (Native), English (Professional)</h3>
@@ -117,7 +117,7 @@ const Skills: React.FC = () => {
         {/* Language - Centered (Detailed View) */}
         {!isCompact && (
           <div className="max-w-md mx-auto animate-[fadeIn_0.3s_ease-out]">
-            <div className="border border-black dark:border-gray-600 rounded-lg p-6 text-center bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900 transform hover:-translate-y-2 hover:shadow-2xl dark:hover:shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:border-black dark:hover:border-white transition-all duration-300 ease-in-out cursor-default">
+            <div className="border border-black dark:border-gray-600 rounded-lg p-6 text-center bg-white dark:bg-black hover:bg-gray-50 dark:hover:bg-gray-900 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-accentPrimary/20 dark:hover:shadow-[0_0_25px_rgba(79,70,229,0.3)] hover:border-accentPrimary dark:hover:border-accentPrimary transition-all duration-300 ease-in-out cursor-default">
                <div className="flex items-center justify-center gap-3 mb-3">
                 <Languages className="w-6 h-6 text-black dark:text-white" />
                 <h3 className="text-xl font-bold text-black dark:text-white">Language</h3>

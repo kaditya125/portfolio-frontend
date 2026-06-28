@@ -6,7 +6,7 @@ import {
   Check, LayoutGrid, List, Loader2, Code2, 
   ExternalLink, Sparkles, Bot, X 
 } from 'lucide-react';
-import { Project } from '../types';
+import { Project, BackendProject } from '../types';
 import { useViewMode } from '../context/ViewModeContext';
 import { smoothScrollTo } from '../utils/scroll';
 import { generateProjectExplanation } from '../services/aiService';
@@ -71,20 +71,46 @@ const ALL_PROJECTS: Project[] = [
 
 // --- SIMULATED API CALL ---
 const fetchProjectsFromBackend = async (page: number, limit: number, category: string): Promise<{ data: Project[], total: number }> => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      let filteredProjects = ALL_PROJECTS;
-      if (category !== 'All') {
-        filteredProjects = ALL_PROJECTS.filter(project => 
-          project.tags.some(tag => tag.toLowerCase() === category.toLowerCase())
-        );
-      }
-      const start = (page - 1) * limit;
-      const end = start + limit;
-      const data = filteredProjects.slice(start, end);
-      resolve({ data, total: filteredProjects.length });
-    }, 600);
-  });
+  try {
+    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+    const res = await fetch(`${API_BASE_URL}/api/projects`);
+    if (!res.ok) throw new Error("Failed to fetch projects");
+    
+    const json = await res.json();
+    const allProjects: Project[] = json.projects.map((p: BackendProject) => ({
+      id: p._id,
+      title: p.name,
+      description: p.description,
+      tags: p.techStack,
+      image: `https://picsum.photos/seed/${p._id}/600/400`,
+      demoUrl: p.liveUrl || '#',
+      repoUrl: p.repoUrl || '#',
+      features: []
+    }));
+
+    let filteredProjects = allProjects;
+    if (category !== 'All') {
+      filteredProjects = allProjects.filter(project => 
+        project.tags.some(tag => tag.toLowerCase() === category.toLowerCase())
+      );
+    }
+    const start = (page - 1) * limit;
+    const end = start + limit;
+    const data = filteredProjects.slice(start, end);
+    return { data, total: filteredProjects.length };
+  } catch (error) {
+    console.error("Error fetching projects from backend, falling back to mock data:", error);
+    let filteredProjects = ALL_PROJECTS;
+    if (category !== 'All') {
+      filteredProjects = ALL_PROJECTS.filter(project => 
+        project.tags.some(tag => tag.toLowerCase() === category.toLowerCase())
+      );
+    }
+    const start = (page - 1) * limit;
+    const end = start + limit;
+    const data = filteredProjects.slice(start, end);
+    return { data, total: filteredProjects.length };
+  }
 };
 
 // --- SUB-COMPONENTS ---
@@ -139,7 +165,7 @@ const ProjectCardDetailed: React.FC<{ project: Project; onExplain: (p: Project) 
   ];
 
   return (
-    <div className="group relative bg-white dark:bg-gray-900 rounded-[2.5rem] overflow-hidden border border-gray-200 dark:border-gray-800 shadow-2xl flex flex-col h-full transition-all duration-300">
+    <div className="group relative bg-white dark:bg-gray-900 rounded-[2.5rem] overflow-hidden border border-gray-200 dark:border-gray-800 flex flex-col h-full transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-accentPrimary/20">
       {/* Rectified Image Height for Mobile Impact */}
       <div className="relative h-60 md:h-48 shrink-0 overflow-hidden">
         <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -191,7 +217,7 @@ const ProjectCardDetailed: React.FC<{ project: Project; onExplain: (p: Project) 
 };
 
 const ProjectCardCompact: React.FC<{ project: Project; onExplain: (p: Project) => void }> = ({ project, onExplain }) => (
-    <div className="group bg-white dark:bg-gray-900 rounded-2xl p-4 border border-gray-200 dark:border-gray-800 hover:border-black dark:hover:border-white transition-all flex items-center justify-between gap-4">
+    <div className="group bg-white dark:bg-gray-900 rounded-2xl p-4 border border-gray-200 dark:border-gray-800 hover:border-accentPrimary dark:hover:border-accentPrimary transition-all duration-300 flex items-center justify-between gap-4 hover:-translate-y-1 hover:shadow-lg hover:shadow-accentPrimary/10">
         <div className="flex items-center gap-4 min-w-0">
             <div className="p-3 bg-gray-50 dark:bg-gray-800 rounded-xl shrink-0">
                <Code2 className="w-6 h-6 text-black dark:text-white" />

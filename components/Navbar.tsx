@@ -52,7 +52,7 @@ const Navbar: React.FC = () => {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white font-medium transition-colors text-base lg:text-lg"
+                className="text-gray-600 dark:text-gray-300 hover:text-accentPrimary dark:hover:text-accentPrimary font-medium transition-colors text-base lg:text-lg"
               >
                 {link.name}
               </a>
@@ -93,7 +93,7 @@ const Navbar: React.FC = () => {
             <a
               key={link.name}
               href={link.href}
-              className="block px-3 py-2 text-base font-medium text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-900 rounded-md text-right w-full"
+              className="block px-3 py-2 text-base font-medium text-gray-600 dark:text-gray-300 hover:text-accentPrimary dark:hover:text-accentPrimary hover:bg-accentPrimary/5 dark:hover:bg-accentPrimary/10 rounded-md text-right w-full"
               onClick={(e) => handleNavClick(e, link.href)}
             >
               {link.name}

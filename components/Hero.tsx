@@ -181,7 +181,7 @@ const Hero: React.FC = () => {
               <a 
                 href="/pic/AdiRes.pdf"
                 download="Aditya_Kumar_Resume.pdf"
-                className="group w-full sm:w-auto px-8 py-4 bg-black dark:bg-white text-white dark:text-black font-bold rounded-full hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3"
+                className="group w-full sm:w-auto px-8 py-4 bg-accentPrimary text-white shadow-lg shadow-accentPrimary/30 font-bold rounded-full hover:shadow-2xl hover:shadow-accentPrimary/50 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3"
               >
                 Download CV 
                 <Download className="w-5 h-5 group-hover:animate-bounce" />
@@ -189,7 +189,7 @@ const Hero: React.FC = () => {
               <a 
                 href="#contact" 
                 onClick={(e) => smoothScrollTo(e, '#contact')}
-                className="group w-full sm:w-auto px-8 py-4 bg-transparent border-2 border-gray-200 dark:border-gray-800 text-black dark:text-white font-bold rounded-full hover:border-black dark:hover:border-white hover:bg-gray-50 dark:hover:bg-gray-900 transition-all duration-300 flex items-center justify-center gap-3"
+                className="group w-full sm:w-auto px-8 py-4 bg-transparent border-2 border-accentPrimary text-accentPrimary font-bold rounded-full hover:bg-accentPrimary/10 transition-all duration-300 flex items-center justify-center gap-3"
               >
                 Contact Me
                 <Mail className="w-5 h-5 group-hover:rotate-12 transition-transform" />

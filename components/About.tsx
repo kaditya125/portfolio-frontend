@@ -33,22 +33,23 @@ const About: React.FC = () => {
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-blue-500/5 dark:bg-blue-500/10 blur-[120px] rounded-full pointer-events-none animate-pulse" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col lg:flex-row gap-12 items-start">
+        <div className="flex flex-col lg:flex-row gap-12 items-center lg:items-center">
           
           {/* Left: Profile Image Section with Zoom-Out & Color Effect */}
-          <div className="w-full lg:w-1/3 flex justify-center lg:sticky lg:top-24">
-            <div className="relative group cursor-crosshair">
+          <div className="w-full lg:w-1/3 flex justify-center">
+            <div className="relative group cursor-crosshair w-full max-w-[340px]">
               <div className="absolute -inset-2 bg-gray-100 dark:bg-white/5 rounded-[2.5rem] rotate-3 transition-transform group-hover:rotate-0 duration-500" />
               <motion.div 
-                className="relative w-72 h-96 rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white dark:border-gray-900 z-10 bg-gray-200"
-                whileHover={{ scale: 0.92 }} // Zoom out effect
+                className="relative w-full h-[500px] xl:h-[600px] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white dark:border-gray-900 z-10 bg-gray-200"
+                whileHover={{ scale: 0.95 }} // Zoom out effect
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
               >
                 <motion.img 
                   src={aditya2}
                   alt="Aditya Kumar" 
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out"
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out object-top"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
               </motion.div>
             </div>
           </div>
@@ -59,7 +60,7 @@ const About: React.FC = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="w-full lg:w-2/3 space-y-10"
+            className="w-full lg:w-2/3 space-y-10 lg:space-y-16"
           >
             {/* Bio Section */}
             <motion.div variants={itemVariants} className="space-y-4">
@@ -72,33 +73,73 @@ const About: React.FC = () => {
               </p>
             </motion.div>
 
-            {/* Experience Card */}
+            {/* Experience Hero Card */}
             <motion.div 
               variants={itemVariants}
               whileHover={cardHover}
-              className="p-6 rounded-[2rem] bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-white/10 group shadow-sm hover:shadow-xl transition-all"
+              className="p-8 md:p-12 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-[2.5rem] group shadow-sm hover:shadow-xl hover:shadow-accentPrimary/10 transition-all relative overflow-hidden"
             >
-              <div className="flex items-center gap-3 mb-6">
-                <Briefcase className="w-5 h-5 text-blue-500" />
-                <h4 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400">Professional Experience</h4>
+              <div className="flex items-center gap-3 mb-8 relative z-10">
+                <Briefcase className="w-5 h-5 text-black dark:text-white" />
+                <h4 className="text-sm font-black uppercase tracking-[0.2em] text-gray-400">Professional Experience</h4>
               </div>
-              <div className="flex gap-5">
-                <div className="w-12 h-12 rounded-xl bg-white p-2 shadow-sm shrink-0 border border-gray-100 flex items-center justify-center">
+
+              <div className="flex flex-col md:flex-row gap-6 relative z-10">
+                <div className="w-16 h-16 rounded-2xl bg-white p-2.5 shadow-sm shrink-0 border border-gray-100 flex items-center justify-center relative hidden md:flex">
                   <img src={tcsLogo} alt="TCS" className="w-full h-full object-contain" />
+                  <div className="absolute -bottom-[200px] left-1/2 -translate-x-1/2 w-0.5 h-40 bg-gradient-to-b from-gray-300 via-gray-100 to-transparent dark:from-gray-600 dark:via-gray-800 hidden sm:block" />
                 </div>
-                <div className="flex-grow">
-                  <div className="flex justify-between items-start flex-wrap gap-2">
-                    <h5 className="font-black text-xl group-hover:text-blue-500 transition-colors">Software Engineer</h5>
-                    <span className="text-[10px] font-black bg-black dark:bg-white text-white dark:text-black px-3 py-1 rounded-full uppercase">1.5+ Years</span>
+
+                <div className="flex-grow space-y-5">
+                  <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-white p-2 shadow-sm shrink-0 border border-gray-100 flex items-center justify-center md:hidden">
+                        <img src={tcsLogo} alt="TCS" className="w-full h-full object-contain" />
+                      </div>
+                      <div>
+                        <h5 className="font-black text-2xl group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors">Software Engineer</h5>
+                        <p className="text-sm font-bold text-gray-500 uppercase tracking-wide mt-1">Tata Consultancy Services • Sept 23, 2024 – Present</p>
+                      </div>
+                    </div>
+                    <span className="text-xs font-black bg-gray-100 dark:bg-gray-800 text-black dark:text-white ring-1 ring-gray-200 dark:ring-gray-700 px-4 py-1.5 rounded-full uppercase inline-block self-start md:self-auto w-fit">Almost 2 Years</span>
                   </div>
-                  <p className="text-xs font-bold text-gray-400 uppercase mb-4 tracking-wide">TCS • 2024 – Present</p>
-                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    {['Enterprise Scalability', 'High-performance Backend', 'Reactive UI Systems', 'API Architecture'].map((pt, i) => (
-                      <motion.li key={i} whileHover={{ x: 5 }} className="flex gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400 group-hover:text-gray-800 dark:group-hover:text-gray-200 transition-colors">
-                        <Zap className="w-3 h-3 text-yellow-500 shrink-0" /> {pt}
-                      </motion.li>
-                    ))}
+
+                  <ul className="space-y-4 relative">
+                    <div className="absolute left-[5px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-gray-200 to-transparent dark:from-white/10 hidden md:block" />
+                    
+                    <motion.li whileHover={{ x: 5 }} className="flex gap-4 text-sm font-medium text-gray-600 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors pl-0 md:pl-6 relative">
+                      <div className="w-3 h-3 rounded-full border-[3px] border-black dark:border-white bg-white dark:bg-black hidden md:block absolute left-[-29px] top-1.5 z-10" />
+                      <Zap className="w-4 h-4 text-black dark:text-white shrink-0 md:hidden mt-0.5" />
+                      <div>
+                        <span className="font-bold text-black dark:text-white">Enterprise Scalability:</span> Architected backend microservices for high-velocity data pipelines.
+                      </div>
+                    </motion.li>
+
+                    <motion.li whileHover={{ x: 5 }} className="flex gap-4 text-sm font-medium text-gray-600 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors pl-0 md:pl-6 relative">
+                      <div className="w-3 h-3 rounded-full border-[3px] border-black dark:border-white bg-white dark:bg-black hidden md:block absolute left-[-29px] top-1.5 z-10" />
+                      <Zap className="w-4 h-4 text-black dark:text-white shrink-0 md:hidden mt-0.5" />
+                      <div>
+                        <span className="font-bold text-black dark:text-white">Reactive UI Systems:</span> Developed pixel-perfect, highly responsive cross-platform UIs using React.
+                      </div>
+                    </motion.li>
+
+                    <motion.li whileHover={{ x: 5 }} className="flex gap-4 text-sm font-medium text-gray-600 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors pl-0 md:pl-6 relative">
+                      <div className="w-3 h-3 rounded-full border-[3px] border-black dark:border-white bg-white dark:bg-black hidden md:block absolute left-[-29px] top-1.5 z-10" />
+                      <Zap className="w-4 h-4 text-black dark:text-white shrink-0 md:hidden mt-0.5" />
+                      <div>
+                        <span className="font-bold text-black dark:text-white">API Architecture:</span> Designed RESTful APIs to streamline secure client-server data flow.
+                      </div>
+                    </motion.li>
                   </ul>
+
+                  {/* Tech Stack Pills */}
+                  <div className="pt-4 flex flex-wrap gap-2">
+                    {['Java', 'Spring Boot', 'React.js', 'SQL', 'Microservices', 'REST APIs'].map((tech, i) => (
+                      <span key={i} className="px-3 py-1 text-[11px] font-bold uppercase tracking-wider rounded-md bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-white/10 hover:bg-black hover:text-white hover:border-black dark:hover:bg-white dark:hover:text-black dark:hover:border-white transition-colors cursor-default">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -107,98 +148,118 @@ const About: React.FC = () => {
             <motion.div variants={itemVariants} className="space-y-6">
               <div className="flex items-center gap-3 pl-2">
                 <GraduationCap className="w-5 h-5 text-purple-500" />
-                <h4 className="text-xs font-black uppercase tracking-[0.2em] text-gray-400">Academic Journey</h4>
+                <h4 className="text-sm font-black uppercase tracking-[0.2em] text-gray-400">Academic Journey</h4>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
                 {/* UGC NET Card */}
                 <motion.div 
                   whileHover={cardHover}
-                  className="p-5 bg-black dark:bg-zinc-900 border border-white/10 text-white rounded-2xl flex flex-col gap-4 shadow-lg group"
+                  className="p-8 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl group flex flex-col shadow-sm hover:shadow-xl transition-all relative overflow-hidden"
                 >
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-white p-1.5 shrink-0 flex items-center justify-center">
-                      <img src={ugcLogo} className="w-full h-full object-contain" alt="UGC" />
+                  <div className="flex flex-col gap-6 relative z-10">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="p-2 rounded-lg bg-gray-50 dark:bg-gray-800 group-hover:bg-white dark:group-hover:bg-black transition-colors shrink-0">
+                        <img src={ugcLogo} className="w-6 h-6 object-contain" alt="UGC" />
+                      </div>
+                      <h3 className="font-bold text-black dark:text-white text-xl transition-colors">UGC NET Qualified</h3>
                     </div>
-                    <div>
-                      <h5 className="font-black text-[12px] uppercase">UGC NET Qualified</h5>
-                      <p className="text-[9px] opacity-70 font-bold uppercase">Comp. Science • 2024</p>
+                    <div className="space-y-4">
+                      <div>
+                        <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+                          <Award className="w-4 h-4 text-gray-500" />
+                          Comp. Science • 2024
+                        </h4>
+                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
+                          Successfully qualified the highly competitive national-level examination, securing eligibility for Assistant Professor roles and PhD programs. Demonstrated advanced expertise in Operating Systems, Database Management Systems, and Theory of Computation.
+                        </p>
+                      </div>
                     </div>
                   </div>
-                  <p className="text-[11px] font-medium text-gray-400 leading-relaxed border-t border-white/10 pt-3 group-hover:text-gray-200 transition-colors">
-                    Qualified for Assistant Professor & PhD eligibility. Specialized in Operating Systems, Database Management, and Theory of Computation.
-                  </p>
                 </motion.div>
 
                 {/* JNU Card */}
                 <motion.div 
                   whileHover={cardHover}
-                  className="p-5 bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-white/10 rounded-2xl group flex flex-col gap-4"
+                  className="p-8 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl group flex flex-col shadow-sm hover:shadow-xl transition-all relative overflow-hidden"
                 >
-                  <div className="flex gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-white p-1 shrink-0 shadow-sm flex items-center justify-center">
-                      <img src={jnuLogo} className="w-full h-full object-contain" alt="JNU" />
-                    </div>
-                    <div className="flex-grow">
-                      <div className="flex justify-between">
-                        <h5 className="font-black text-[12px] group-hover:text-purple-500 transition-colors">MCA • JNU</h5>
-                        <span className="text-[11px] font-black italic">72%</span>
+                  <div className="flex flex-col gap-6 relative z-10">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="p-2 rounded-lg bg-gray-50 dark:bg-gray-800 group-hover:bg-white dark:group-hover:bg-black transition-colors shrink-0">
+                        <img src={jnuLogo} className="w-6 h-6 object-contain" alt="JNU" />
                       </div>
-                      <div className="inline-flex items-center gap-1.5 bg-yellow-500/10 text-yellow-600 px-2 py-0.5 rounded text-[9px] font-black uppercase mt-1 border border-yellow-500/20">
-                        <Award className="w-3 h-3" /> AIR 18 Entrance
+                      <h3 className="font-bold text-black dark:text-white text-xl transition-colors">MCA • JNU</h3>
+                    </div>
+                    <div className="space-y-4">
+                      <div>
+                        <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+                          <Award className="w-4 h-4 text-gray-500" />
+                          72% | AIR 18 Entrance
+                        </h4>
+                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
+                          Pursued a rigorous curriculum focusing on advanced computing principles. Gained specialized knowledge in complex Data Structures, Algorithm Design, and modern Software Engineering practices to build scalable applications.
+                        </p>
                       </div>
                     </div>
                   </div>
-                  <p className="text-[11px] font-medium text-gray-500 dark:text-gray-400 border-t border-gray-200 dark:border-white/10 pt-3">
-                    Master of Computer Applications from Jawaharlal Nehru University. Focus on Data Structures, Algorithms, and Software Engineering.
-                  </p>
                 </motion.div>
 
                 {/* Patna College Card */}
                 <motion.div 
                   whileHover={cardHover}
-                  className="p-5 bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-white/10 rounded-2xl group flex flex-col gap-4"
+                  className="p-8 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl group flex flex-col shadow-sm hover:shadow-xl transition-all relative overflow-hidden"
                 >
-                  <div className="flex gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-white p-1 shrink-0 shadow-sm flex items-center justify-center">
-                      <img src={patnaLogo} className="w-full h-full object-contain" alt="Patna" />
-                    </div>
-                    <div className="flex-grow">
-                      <div className="flex justify-between">
-                        <h5 className="font-black text-[12px] group-hover:text-blue-500 transition-colors">B.Sc. CS • Patna</h5>
-                        <span className="text-[11px] font-black italic">79.83%</span>
+                  <div className="flex flex-col gap-6 relative z-10">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="p-2 rounded-lg bg-gray-50 dark:bg-gray-800 group-hover:bg-white dark:group-hover:bg-black transition-colors shrink-0">
+                        <img src={patnaLogo} className="w-6 h-6 object-contain" alt="Patna" />
                       </div>
-                      <div className="inline-flex items-center gap-1.5 bg-blue-500/10 text-blue-600 px-2 py-0.5 rounded text-[9px] font-black uppercase mt-1 border border-blue-500/20">
-                        <Star className="w-3 h-3" /> 99.84 %ile
+                      <h3 className="font-bold text-black dark:text-white text-xl transition-colors">B.Sc. CS • Patna</h3>
+                    </div>
+                    <div className="space-y-4">
+                      <div>
+                        <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+                          <Star className="w-4 h-4 text-gray-500" />
+                          79.83% | 99.84 %ile
+                        </h4>
+                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
+                          Built a strong theoretical foundation in Computer Science and mathematics. Consistently maintained top academic standing and achieved record-breaking percentile scores in highly competitive national entrance examinations.
+                        </p>
                       </div>
                     </div>
                   </div>
-                  <p className="text-[11px] font-medium text-gray-500 dark:text-gray-400 border-t border-gray-200 dark:border-white/10 pt-3">
-                    B.Sc. in Computer Science at Patna Science College. Ranked top in entrance examinations with record percentile scores.
-                  </p>
                 </motion.div>
 
                 {/* Foundation */}
                 <motion.div 
                   whileHover={cardHover}
-                  className="p-5 bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-white/10 rounded-2xl flex flex-col justify-center gap-3"
+                  className="p-8 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl group flex flex-col shadow-sm hover:shadow-xl transition-all relative overflow-hidden"
                 >
-                  <div className="flex items-center gap-2 mb-1">
-                     <BookOpen className="w-3 h-3 text-gray-400" />
-                     <span className="text-[10px] font-black uppercase text-gray-400">Early Education</span>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-[10px] font-black uppercase">
-                      <span className="text-gray-500">12th • A.N. College</span>
-                      <span className="text-black dark:text-white">76.2%</span>
+                  <div className="flex flex-col gap-6 relative z-10">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="p-2 rounded-lg bg-gray-50 dark:bg-gray-800 group-hover:bg-white dark:group-hover:bg-black transition-colors shrink-0">
+                        <BookOpen className="w-6 h-6 text-gray-700 dark:text-gray-300" />
+                      </div>
+                      <h3 className="font-bold text-black dark:text-white text-xl transition-colors">Early Education</h3>
                     </div>
-                    <div className="flex justify-between text-[10px] font-black uppercase border-t border-gray-200 dark:border-white/10 pt-2">
-                      <span className="text-gray-500">10th • Cambridge Public</span>
-                      <span className="text-black dark:text-white">10 CGPA</span>
+                    <div className="space-y-4">
+                      <div>
+                        <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
+                          <MapPin className="w-4 h-4 text-gray-500" />
+                          Patna, Bihar
+                        </h4>
+                        <div className="text-sm text-gray-500 dark:text-gray-400 mt-3 space-y-2 leading-relaxed">
+                           <div className="flex justify-between items-center">
+                             <span>12th • A.N. College</span>
+                             <span className="font-semibold text-gray-900 dark:text-gray-100">76.2%</span>
+                           </div>
+                           <div className="flex justify-between items-center pt-2 border-t border-gray-100 dark:border-gray-800">
+                             <span>10th • Cambridge Public</span>
+                             <span className="font-semibold text-gray-900 dark:text-gray-100">10 CGPA</span>
+                           </div>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-[9px] font-bold text-gray-400 pt-1">
-                    <MapPin className="w-2.5 h-2.5" /> Patna, Bihar
                   </div>
                 </motion.div>
               </div>

@@ -5,11 +5,29 @@ const VisitorCounter: React.FC = () => {
   const [count, setCount] = useState<string>("...");
 
   useEffect(() => {
-    // Calling your backend on port 5000
-    fetch('https://portfolio-backend-xb6s.onrender.com/api/analytics/total-visitors')
-      .then(res => res.json())
-      .then(data => setCount(data.totalVisitors.toLocaleString()))
-      .catch(() => setCount("0"));
+    const trackAndFetch = async () => {
+      try {
+        // 1. Track the visit (only once per session to avoid inflation during reloads/Strict Mode)
+        const hasTracked = sessionStorage.getItem('hasTrackedVisit');
+        if (!hasTracked) {
+          await fetch('https://portfolio-backend-xb6s.onrender.com/api/analytics/visit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ page: 'home' })
+          });
+          sessionStorage.setItem('hasTrackedVisit', 'true');
+        }
+
+        // 2. Fetch the updated total visitors count
+        const res = await fetch('https://portfolio-backend-xb6s.onrender.com/api/analytics/total-visitors');
+        const data = await res.json();
+        setCount(data.totalVisitors.toLocaleString());
+      } catch (error) {
+        setCount("0");
+      }
+    };
+
+    trackAndFetch();
   }, []);
 
   return (

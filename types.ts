@@ -1,5 +1,14 @@
+export interface BackendProject {
+  _id: string;
+  name: string;
+  description: string;
+  techStack: string[];
+  liveUrl?: string;
+  repoUrl?: string;
+}
+
 export interface Project {
-  id: number;
+  id: number | string;
   title: string;
   description: string;
   tags: string[];
